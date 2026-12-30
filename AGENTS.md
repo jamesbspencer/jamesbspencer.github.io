@@ -11,7 +11,8 @@ Personal static GitHub Pages site for James Spencer, published at [jamesbspencer
 
 ## Structure
 
-- `docs/index.html` — Semantic HTML layout (header, hero, featured projects grid, areas of focus, footer).
+- `docs/index.html` — Semantic HTML layout (header, hero, featured projects grid, recent writing, areas of focus, footer).
+- `docs/blog/` — Standalone static blog post pages sharing `../styles.css` and `../script.js`.
 - `docs/styles.css` — CSS custom properties for dark/light themes, responsive grid, focus rings, and `prefers-reduced-motion` support.
 - `docs/script.js` — Vanilla JS (ES5-compatible) for theme persistence (`localStorage` + `prefers-color-scheme`), category filtering, and dynamic footer year.
 - `docs/favicon.svg` — Inline SVG monogram favicon.

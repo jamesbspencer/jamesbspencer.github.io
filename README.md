@@ -4,7 +4,8 @@ Source for [jamesbspencer.github.io](https://jamesbspencer.github.io/), publishe
 
 ## Structure
 
-- [`docs/index.html`](docs/index.html) — Semantic HTML layout with hero, featured projects, and focus areas.
+- [`docs/index.html`](docs/index.html) — Semantic HTML layout with hero, featured projects, recent writing, and focus areas.
+- [`docs/blog/recent-activity-2026-12.html`](docs/blog/recent-activity-2026-12.html) — Engineering activity log post (November–December 2026).
 - [`docs/styles.css`](docs/styles.css) — Responsive CSS with dark/light theme variables and zero external font or CDN dependencies.
 - [`docs/script.js`](docs/script.js) — Theme toggle (`localStorage` + `prefers-color-scheme`), project category filters, and dynamic footer year.
 - [`docs/favicon.svg`](docs/favicon.svg) — Inline vector favicon.

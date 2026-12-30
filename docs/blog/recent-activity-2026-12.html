@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Late-2026 Engineering Log — James Spencer</title>
+    <meta
+      name="description"
+      content="A recap of recent open-source activity across context-vault, homelab GitOps, open-webui_tools, divelog, s3web, and atrium."
+    />
+    <meta
+      property="og:title"
+      content="Late-2026 Engineering Log: AI Memory, GitOps & Self-Hosted Tooling"
+    />
+    <meta
+      property="og:description"
+      content="A recap of recent open-source activity across context-vault, homelab GitOps, open-webui_tools, divelog, s3web, and atrium."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://jamesbspencer.github.io/blog/recent-activity-2026-12.html"
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var preferred =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.setAttribute(
+            "data-theme",
+            saved === "light" || saved === "dark" ? saved : preferred
+          );
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="James Spencer home">
+          <span class="brand-mark" aria-hidden="true">JS</span>
+          <span class="brand-text">jamesbspencer</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#writing">Writing</a>
+          <a
+            href="https://github.com/jamesbspencer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jamesspencer/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+            title="Toggle light/dark theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="article-wrap">
+        <div class="container container-narrow">
+          <a class="back-link" href="../index.html#writing">
+            <span aria-hidden="true">←</span> Back to home
+          </a>
+
+          <header class="article-header">
+            <p class="article-meta">
+              <time datetime="2026-12-30">December 30, 2026</time>
+              <span aria-hidden="true">&middot;</span>
+              <span>3 min read</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="card-tag">Activity Log</span>
+            </p>
+            <h1>
+              Late-2026 Engineering Log: AI Memory, GitOps &amp; Self-Hosted
+              Tooling
+            </h1>
+            <p class="article-lead">
+              A quick snapshot of what I have been shipping across my public
+              GitHub repositories over November and December 2026 — mostly
+              focused on practical AI memory infrastructure, declarative homelab
+              operations, and self-contained tools.
+            </p>
+          </header>
+
+          <div class="article-body">
+            <h2>1. Shipping <code>context-vault</code> v0.1.2 → v0.1.3</h2>
+            <p>
+              The heaviest burst of activity closed out the year in
+              <a
+                href="https://github.com/jamesbspencer/context-vault"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <code>context-vault</code> ↗
+              </a>
+              , my AI memory server for users and teams. A rapid round of pull
+              requests on December 29 tightened up the release pipeline and
+              operator ergonomics:
+            </p>
+            <ul>
+              <li>
+                Documented combined CA bundle handling via
+                <code>SSL_CERT_FILE</code> for <code>memd-fetch</code> (PR #35).
+              </li>
+              <li>
+                Aligned reported version metadata and path comments for
+                <code>v0.1.2</code> (PR #36).
+              </li>
+              <li>
+                Cut the <code>v0.1.3</code> release (PR #37) with updated
+                <code>memd</code> versioning.
+              </li>
+            </ul>
+
+            <h2>2. Rolling it into <code>homelab</code> GitOps</h2>
+            <p>
+              Immediately alongside those releases, I deployed
+              <code>context-vault</code> into
+              <a
+                href="https://github.com/jamesbspencer/homelab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <code>homelab</code> ↗
+              </a>
+              using GitOps workflows:
+            </p>
+            <ul>
+              <li>
+                Deployed <code>v0.1.2</code> with Open WebUI integration, then
+                upgraded directly to <code>v0.1.3</code>.
+              </li>
+              <li>
+                Exposed <code>/mcp</code> and <code>/api/rpc</code> over LAN
+                HTTPS through an isolated <code>traefik-memd</code> proxy setup.
+              </li>
+              <li>
+                Expanded <code>open-terminal</code> tooling with
+                <code>sshpass</code>, <code>expect</code>, and PDF utilities,
+                and trimmed completed items from the backlog.
+              </li>
+            </ul>
+
+            <h2>3. Extending Open WebUI with Agent Tools</h2>
+            <p>
+              In
+              <a
+                href="https://github.com/jamesbspencer/open-webui_tools"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <code>open-webui_tools</code> ↗
+              </a>
+              , the focus was making local AI workflows actually useful for day-to-day
+              ops:
+            </p>
+            <ul>
+              <li>
+                Fixed <code>openbao_vault</code> so <code>list_secrets</code>
+                returns key names when targeting a leaf secret.
+              </li>
+              <li>
+                Added a native async <code>ntfy</code> push notification tool
+                and synced live tool definitions alongside a Gitea REST API tool
+                and CLI skill.
+              </li>
+              <li>
+                Hardened <code>install.py</code> with automated tests and
+                Open Terminal execution playbooks.
+              </li>
+            </ul>
+
+            <h2>4. Side Quests: <code>divelog</code>, <code>s3web</code> &amp; <code>atrium</code></h2>
+            <p>
+              Earlier in the window, a few other projects saw meaningful
+              milestones:
+            </p>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/jamesbspencer/divelog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <code>divelog</code> ↗
+                </a>
+                — Added sidemount dual-AL80 support, a location CLI, date
+                filtering, and an IEEE-754 GPS decoding fix alongside UDDF
+                divesite metadata.
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jamesbspencer/s3web"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <code>s3web</code> ↗
+                </a>
+                — Merged anonymous access support (PR #1), added allowed file
+                extension limits and zero-spooling multipart streaming, and
+                landed security and documentation review fixes.
+              </li>
+              <li>
+                <a
+                  href="https://github.com/jamesbspencer/atrium"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <code>atrium</code> ↗
+                </a>
+                — Kicked off the repository with design documentation and an
+                implementation guide for an identity-aware web application
+                gateway.
+              </li>
+            </ul>
+
+            <h2>What's Next</h2>
+            <p>
+              Heading into the new year, I plan to keep tightening the
+              integration between <code>context-vault</code>, Open WebUI, and
+              declarative homelab deployments — while keeping everything
+              self-contained, auditable, and easy to run without external CDN
+              or SaaS lock-in.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          &copy; <span id="year">2026</span> James Spencer &middot; Static
+          HTML/CSS/JS &middot; Zero external CDNs
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/jamesbspencer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jamesspencer/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/jamesbspencer/jamesbspencer.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
