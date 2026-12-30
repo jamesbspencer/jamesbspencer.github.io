@@ -1,8 +1,504 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
   <head>
-    <title>James Spencer</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>James Spencer — Infrastructure, AI Tooling &amp; Systems</title>
+    <meta
+      name="description"
+      content="Personal GitHub page of James Spencer. Building self-hosted infrastructure, AI memory systems, and zero-dependency web tools."
+    />
+    <meta property="og:title" content="James Spencer" />
+    <meta
+      property="og:description"
+      content="Building self-hosted infrastructure, AI memory systems, and zero-dependency web tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jamesbspencer.github.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var preferred =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.setAttribute(
+            "data-theme",
+            saved === "light" || saved === "dark" ? saved : preferred
+          );
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <p>James Spencer's personal GitHub page</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="James Spencer home">
+          <span class="brand-mark" aria-hidden="true">JS</span>
+          <span class="brand-text">jamesbspencer</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#projects">Projects</a>
+          <a href="#focus">Focus</a>
+          <a
+            href="https://github.com/jamesbspencer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jamesspencer/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+            title="Toggle light/dark theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-content">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              Radford, VA &middot; Open Source &amp; Systems
+            </p>
+            <h1>James Spencer</h1>
+            <p class="hero-lead">
+              Building self-hosted infrastructure, AI memory systems, and
+              zero-dependency web tools.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">Explore Projects</a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/jamesbspencer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                GitHub Profile
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/jamesspencer/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="projects-heading">Featured Projects</h2>
+              <p class="section-subtitle">
+                Selected public repositories across AI tooling, GitOps, and
+                security-first web engineering.
+              </p>
+            </div>
+            <div
+              class="filter-bar"
+              role="group"
+              aria-label="Filter projects by category"
+            >
+              <button
+                type="button"
+                class="filter-pill is-active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                data-filter="ai"
+                aria-pressed="false"
+              >
+                AI &amp; Agents
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                data-filter="infra"
+                aria-pressed="false"
+              >
+                Infrastructure
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                data-filter="tools"
+                aria-pressed="false"
+              >
+                Tools
+              </button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+            <a
+              class="project-card"
+              href="https://github.com/jamesbspencer/context-vault"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-category="ai"
+            >
+              <div class="card-top">
+                <span class="card-tag">AI &amp; Agents</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>context-vault</h3>
+              <p>AI memory server for users and teams.</p>
+              <div class="card-meta">
+                <span class="lang">
+                  <span class="lang-dot lang-python" aria-hidden="true"></span>
+                  Python
+                </span>
+                <span class="repo-link">View repository</span>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/jamesbspencer/atrium"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-category="infra"
+            >
+              <div class="card-top">
+                <span class="card-tag">Infrastructure</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>atrium</h3>
+              <p>
+                Identity-aware web application gateway and dynamic reverse proxy
+                with a unified app workspace.
+              </p>
+              <div class="card-meta">
+                <span class="lang">
+                  <span class="lang-dot lang-gateway" aria-hidden="true"></span>
+                  Reverse Proxy
+                </span>
+                <span class="repo-link">View repository</span>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/jamesbspencer/s3web"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-category="infra"
+            >
+              <div class="card-top">
+                <span class="card-tag">Infrastructure</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>s3web</h3>
+              <p>
+                Single-binary Go archive frontend for AWS S3 Intelligent-Tiering
+                with zero external CDN dependencies.
+              </p>
+              <div class="card-meta">
+                <span class="lang">
+                  <span class="lang-dot lang-go" aria-hidden="true"></span>
+                  Go
+                </span>
+                <span class="repo-link">View repository</span>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/jamesbspencer/homelab"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-category="infra"
+            >
+              <div class="card-top">
+                <span class="card-tag">Infrastructure</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>homelab</h3>
+              <p>
+                Home Lab GitOps configuration, automation, and infrastructure as
+                code.
+              </p>
+              <div class="card-meta">
+                <span class="lang">
+                  <span class="lang-dot lang-python" aria-hidden="true"></span>
+                  Python
+                </span>
+                <span class="repo-link">View repository</span>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/jamesbspencer/open-webui_tools"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-category="ai"
+            >
+              <div class="card-top">
+                <span class="card-tag">AI &amp; Agents</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>open-webui_tools</h3>
+              <p>
+                Open WebUI tools and extensions for OpenBao and OpenWrt with
+                agent skills.
+              </p>
+              <div class="card-meta">
+                <span class="lang">
+                  <span class="lang-dot lang-python" aria-hidden="true"></span>
+                  Python
+                </span>
+                <span class="repo-link">View repository</span>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="https://github.com/jamesbspencer/divelog"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-category="tools"
+            >
+              <div class="card-top">
+                <span class="card-tag">Tools</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>divelog</h3>
+              <p>Dive log tools and utilities (work in progress).</p>
+              <div class="card-meta">
+                <span class="lang">
+                  <span class="lang-dot lang-python" aria-hidden="true"></span>
+                  Python
+                </span>
+                <span class="repo-link">View repository</span>
+              </div>
+            </a>
+          </div>
+
+          <p class="more-repos">
+            Want to see everything? Browse all public repositories on
+            <a
+              href="https://github.com/jamesbspencer?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/jamesbspencer ↗
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="focus" aria-labelledby="focus-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="focus-heading">Areas of Focus</h2>
+              <p class="section-subtitle">
+                Themes that show up consistently across the projects above.
+              </p>
+            </div>
+          </div>
+
+          <div class="focus-grid">
+            <article class="focus-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                  <line x1="6" x2="6.01" y1="6" y2="6" />
+                  <line x1="6" x2="6.01" y1="18" y2="18" />
+                </svg>
+              </div>
+              <h3>Self-Hosted Infrastructure &amp; GitOps</h3>
+              <p>
+                Reproducible homelab deployments, dynamic reverse proxying, and
+                declarative operations built for reliability.
+              </p>
+            </article>
+
+            <article class="focus-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z" />
+                  <circle cx="9" cy="14" r="1" />
+                  <circle cx="15" cy="14" r="1" />
+                </svg>
+              </div>
+              <h3>AI Tooling &amp; Agent Memory</h3>
+              <p>
+                Practical extensions, structured memory servers, and agent
+                skills that integrate cleanly with local workflows.
+              </p>
+            </article>
+
+            <article class="focus-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Zero-Dependency Security</h3>
+              <p>
+                Self-contained binaries, private-VPC readiness, and minimal
+                external surface area with no trackers or CDN bloat.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          &copy; <span id="year">2026</span> James Spencer &middot; Static
+          HTML/CSS/JS &middot; Zero external CDNs
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/jamesbspencer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jamesspencer/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/jamesbspencer/jamesbspencer.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
