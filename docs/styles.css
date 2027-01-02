@@ -663,6 +663,26 @@ html[data-theme="light"] .btn-primary {
   color: var(--text-strong);
 }
 
+/* Resume */
+.site-nav a[aria-current="page"] {
+  color: var(--text-strong);
+}
+
+.resume-body h3 {
+  margin: 1.75rem 0 0.6rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.resume-body strong {
+  color: var(--text-strong);
+}
+
+.resume-body .resume-role {
+  margin-bottom: 0.4rem;
+}
+
 /* Focus Grid */
 .focus-grid {
   display: grid;
@@ -748,7 +768,9 @@ html[data-theme="light"] .btn-primary {
     gap: 0.85rem;
   }
 
-  .site-nav a[href="#focus"] {
+  .site-nav .ext-arrow,
+  .site-nav a[href="#focus"],
+  .site-nav a[href$="#writing"] {
     display: none;
   }
 

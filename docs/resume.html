@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — James Spencer</title>
+    <meta
+      name="description"
+      content="Resume of James Spencer, Principal Engineer: virtualization, Kubernetes, storage and infrastructure automation."
+    />
+    <meta
+      property="og:title"
+      content="Resume — James Spencer"
+    />
+    <meta
+      property="og:description"
+      content="Resume of James Spencer, Principal Engineer: virtualization, Kubernetes, storage and infrastructure automation."
+    />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:url"
+      content="https://jamesbspencer.github.io/resume.html"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var preferred =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          document.documentElement.setAttribute(
+            "data-theme",
+            saved === "light" || saved === "dark" ? saved : preferred
+          );
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="James Spencer home">
+          <span class="brand-mark" aria-hidden="true">JS</span>
+          <span class="brand-text">jamesbspencer</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#writing">Writing</a>
+          <a href="resume.html" aria-current="page">Resume</a>
+          <a
+            href="https://github.com/jamesbspencer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jamesspencer/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+            title="Toggle light/dark theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="article-wrap">
+      <div class="container container-narrow">
+        <a class="back-link" href="index.html">
+          <span aria-hidden="true">←</span> Back to home
+        </a>
+        <article>
+          <header class="article-header">
+            <h1>James B. Spencer</h1>
+            <p class="article-lead">
+              Principal Engineer &middot; Virtualization, storage and
+              infrastructure automation &middot; Radford, VA
+            </p>
+          </header>
+          <div class="article-body resume-body">
+            <h2>Summary</h2>
+            <p>Infrastructure leader and engineer with 20 years of experience across virtualization, Linux and Windows systems, storage and automation. Led a three-person infrastructure team at Dragos and now works hands-on as a Principal Engineer. Operation Iraqi Freedom veteran.</p>
+            <h2>Skills</h2>
+            <ul>
+              <li><strong>Virtualization and containers:</strong> VMware vSphere/vCenter, Proxmox, Hyper-V, Kubernetes, AWS EKS, Docker</li>
+              <li><strong>Systems and storage:</strong> Red Hat, Ubuntu, Solaris, Windows Server, Active Directory, NetApp, Nimble, iSCSI, NFS, NVMe/TCP</li>
+              <li><strong>Automation and monitoring:</strong> Terraform, Ansible, Python, Bash, PowerShell, GitHub Actions, Jenkins, Sonatype Nexus, Grafana, Icinga 2</li>
+              <li><strong>Security and networking:</strong> STIG, SCAP, ACAS, RMF, SIEM, syslog, firewalls, VLANs, VPN</li>
+            </ul>
+            <h2>Experience</h2>
+            <h3>Dragos, Inc. | May 2021 – Present</h3>
+            <p class="resume-role"><strong>Principal Engineer, INFRA Team (formerly EngOps)</strong> | March 2026 – Present</p>
+            <ul>
+              <li>Migrating hypervisors from vSphere to Proxmox to reduce licensing costs.</li>
+              <li>Built on-premises Kubernetes and AWS EKS clusters for ephemeral GitHub runners, cutting usage costs.</li>
+              <li>Building a self-service test environment dashboard on GitHub workflows.</li>
+              <li>Migrated storage from Nimble to NetApp; implementing NVMe/TCP for high-I/O servers.</li>
+            </ul>
+            <p class="resume-role"><strong>Manager, Engineering Operations</strong> | August 2023 – March 2026</p>
+            <ul>
+              <li>Managed a three-person team and its budget for on-premises infrastructure.</li>
+              <li>Oversaw physical servers, the hypervisor platform and infrastructure automation.</li>
+            </ul>
+            <p class="resume-role"><strong>Senior Engineer, Engineering Operations</strong> | January 2022 – August 2023</p>
+            <ul>
+              <li>Centralized hypervisors under vCenter and scaled the platform with granular team RBAC.</li>
+              <li>Implemented Icinga 2 monitoring for servers, VMs and switches, catching failing disks, full storage and expiring certificates early.</li>
+              <li>Ran Sonatype Nexus and moved Jenkins to ephemeral agents with quarterly patching.</li>
+            </ul>
+            <p class="resume-role"><strong>Senior Engineer, Integrations</strong> | May 2021 – January 2022</p>
+            <ul>
+              <li>Set up firewalls, SIEMs and syslog collectors for integration developers.</li>
+            </ul>
+            <h3>Prime Technical Services / USACE | Unix Administrator | Feb – May 2021</h3>
+            <ul>
+              <li>Supported and hardened 1,400+ Solaris and Red Hat servers across data centers.</li>
+            </ul>
+            <h3>TEKsystems / ALTESS | Systems Administrator | Mar 2016 – Jan 2021</h3>
+            <ul>
+              <li>Automated Unix and Windows configuration with Ansible, Bash and PowerShell.</li>
+              <li>Remediated ACAS and SCAP findings for STIG and RMF; supported CCRI inspections.</li>
+            </ul>
+            <h3>Virginia Tech Applied Research Corp. | Technology Manager | 2011 – 2016</h3>
+            <ul>
+              <li>Grew a startup's IT from one server to multiple sites (part-time until April 2013).</li>
+              <li>Deployed Hyper-V, Nimble, Active Directory and Cisco VPN; managed administrators.</li>
+            </ul>
+            <h3>Earlier Experience</h3>
+            <ul>
+              <li>Systems Administrator, Town of Christiansburg, 2009 – 2013</li>
+              <li>Project Manager, Professional Networks Inc., 2007 – 2009</li>
+              <li>Infrastructure Architect, Cenon Solutions, 2006 – 2007</li>
+            </ul>
+            <h2>Certifications</h2>
+            <ul>
+              <li>CompTIA Security+ CE (current), Linux+, Project+</li>
+              <li>Microsoft Certified Solutions Associate: Windows Server 2016, 2012</li>
+            </ul>
+            <h2>Education</h2>
+            <ul>
+              <li>B.S., Network Administration, Western Governors University, 2013</li>
+              <li>A.A.S., Information Technology, Wytheville Community College, 2001</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          &copy; <span id="year">2026</span> James Spencer &middot; Static
+          HTML/CSS/JS &middot; Zero external CDNs
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/jamesbspencer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jamesspencer/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/jamesbspencer/jamesbspencer.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
